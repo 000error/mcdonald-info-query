@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麦当劳账户信息</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Montserrat:wght@900&family=Noto+Sans+SC:wght@900&family=Roboto:wght@400;900&display=swap');
+
+        :root {
+            --mcd-red: #DA291C;
+            --mcd-yellow: #FFC72C;
+            --mcd-black: #27251F;
+            --mcd-white: #ffffff;
+            --paper-bg: #FFF8DC; /* 淡淡的泛黄颜色 */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', 'Arial', sans-serif;
+            background-color: var(--paper-bg);
+            padding: 20px;
+            min-height: 100vh;
+            color: var(--mcd-black);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--paper-bg); /* 保持纸张颜色 */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .header {
+            background: transparent;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: none;
+            box-shadow: none;
+        }
+
+        .title-box {
+            background: var(--mcd-red);
+            border: 6px solid var(--mcd-yellow);
+            transform: rotate(-2deg);
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.2);
+            padding: 20px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 5px; /* 轻微圆角 */
+        }
+
+        .header h1 {
+            display: block;
+            background: transparent;
+            font-family: "Impact", "Arial Black", sans-serif;
+            font-size: 4.5em; /* 再次放大字体 */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 0 #000;
+            margin-bottom: 5px;
+            padding: 0;
+            border: none;
+            transform: none;
+            box-shadow: none;
+            line-height: 1.1; /* 防止字体放大后行高过大 */
+        }
+
+        .title-mcd {
+            color: var(--mcd-yellow);
+            /* vertical-align: middle; 移除，使用默认基线对齐 */
+        }
+
+        .title-suffix {
+            color: #fff; /* 使用白色区分 */
+            margin-left: 25px; /* 增加间距 */
+            font-family: "Ma Shan Zheng", cursive; /* "服务店" 使用漆刷手书风格 */
+            font-weight: 400; /* 手写体通常不需要加粗 */
+            font-size: 0.7em; /* 手写体通常比黑体显小，稍微调大一点点 */
+            /* vertical-align: middle; 移除，改为基线对齐 */
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 #000; /* 适配小字号的投影 */
+            position: relative;
+            top: 15px; /* 手写体基线不同，重新微调位置 */
+            vertical-align: baseline; 
+        }
+
+        .title-ai {
+            font-family: "Montserrat", sans-serif; /* AI 保持商业黑体 */
+            font-size: 1.0em; /* 相对 title-suffix 的比例调整 */
+            letter-spacing: 2px;
+            margin-right: 5px;
+            font-weight: 900; /* AI 保持加粗 */
+        }
+
+        .update-time {
+            display: block;
+            background: transparent;
+            color: #FFF; /* 改回白色以适应红色背景 */
+            padding: 5px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 0 #000; /* 增加文字阴影提高可读性 */
+            margin-top: 5px;
+            border-top: 2px dashed rgba(255, 199, 44, 0.5); /* 增加一条分割线 */
+            display: inline-block; /* 收缩宽度 */
+            padding-top: 10px;
+            width: 100%;
+        }
+
+        .section {
+            padding: 30px;
+            background: transparent;
+        }
+        
+        .section:nth-child(even) {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .section h2 {
+            display: inline-block;
+            background: var(--mcd-red);
+            color: #FFF;
+            padding: 10px 30px;
+            font-size: 1.8em;
+            text-transform: uppercase;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            border-bottom: 4px solid var(--mcd-yellow);
+        }
+
+        /* Calendar Styles */
+        #calendar {
+            display: grid;
+            gap: 15px;
+        }
+
+        .calendar-item {
+            background: #FFFFE0; /* 这里的框也改成和优惠券一样的淡黄色 */
+            border: 2px solid var(--mcd-red);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-radius: 10px;
+            transition: transform 0.2s;
+            box-shadow: 4px 4px 0 rgba(218, 41, 28, 0.1);
+        }
+        
+        .calendar-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 4px 6px 0 rgba(218, 41, 28, 0.2);
+        }
+
+        .calendar-date {
+            background: var(--mcd-yellow);
+            color: var(--mcd-red);
+            padding: 15px;
+            font-weight: 900;
+            min-width: 140px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 1.1em;
+            line-height: 1.2;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .calendar-activity {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: var(--mcd-red);
+            font-weight: 900;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        /* Coupon Grid */
+        .coupon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .coupon-card {
+            background: #FFFFE0; /* 淡淡的黄色，区分于背景 */
+            border: 2px dashed var(--mcd-red);
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 10px;
+            transition: all 0.2s;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+        }
+
+        .coupon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.1);
+        }
+
+        .coupon-card::before {
+            content: '✂';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            font-size: 16px;
+            color: var(--mcd-red);
+            background: #FFFFE0; /* 保持与卡片背景一致 */
+            padding: 0 5px;
+        }
+
+        .coupon-title {
+            font-weight: 900;
+            font-size: 1.4em;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .coupon-price {
+            background: var(--mcd-red); /* 参考初版：红色背景 */
+            color: #FFF; /* 参考初版：白色文字 */
+            font-weight: 900;
+            font-size: 2.2em;
+            margin: 10px 0;
+            letter-spacing: -1px;
+            display: inline-block;
+            padding: 5px 15px;
+            transform: rotate(-2deg); /* 保留一点点初版的俏皮感 */
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .coupon-validity {
+            font-size: 0.75em;
+            color: var(--mcd-black);
+            margin-top: 5px;
+            line-height: 1.4;
+            background: var(--mcd-yellow); /* 增加黄色底色 */
+            padding: 2px 5px;
+            font-weight: bold;
+        }
+
+        .coupon-status {
+            display: inline-block;
+            text-align: center;
+            font-weight: 900;
+            padding: 4px 10px; /* 缩小内边距 */
+            margin-top: 10px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            font-size: 0.8em; /* 缩小字号 */
+            border: 2px solid #000;
+            box-shadow: 1px 1px 0 #000; /* 缩小阴影 */
+        }
+
+        /* 参考初版配色 */
+        .status-claimed {
+            background: var(--mcd-yellow);
+            color: var(--mcd-red);
+        }
+
+        .status-available {
+            background: #00FF00;
+            color: #000;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--mcd-black);
+            font-size: 1.1em;
+            font-family: "Ma Shan Zheng", cursive;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            .calendar-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .calendar-date {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title-box">
+                <h1>🍔 <span class="title-mcd">麦当劳</span><span class="title-suffix"><span class="title-ai">AI</span>服务店</span></h1>
+                <div class="update-time">更新时间: {{UPDATE_TIME}}</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📅 活动日历</h2>
+            <div id="calendar">
+                {{CALENDAR_CONTENT}}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎫 可领取优惠券</h2>
+            <div class="coupon-grid">
+                {{AVAILABLE_COUPONS}}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💳 我的优惠券</h2>
+            <div class="coupon-grid">
+                {{MY_COUPONS}}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
